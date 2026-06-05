@@ -1,9 +1,9 @@
 import { APIRequestContext } from "@playwright/test";
 
-export class SendMedlatecSendingListAPI {
+export class NamABankSendingListAPI {
     request: APIRequestContext;
     baseURL: string;
-    endPoint: string = '/api/sms';
+    endPoint: string = '/nab/api/sms';
     access_token: string;
 
     constructor(request: APIRequestContext, access_token: string, baseURL: string) {
@@ -11,8 +11,7 @@ export class SendMedlatecSendingListAPI {
         this.access_token = access_token;
         this.baseURL = baseURL;
     }
-
-    async SendMedlatecSendingList(Brandname: string, IsCheckDuplicate: string, UnitId: string, SmsId: string, PhoneNumber: string, Content: string, ContentType: string, Telco: string) {
+    async NamABankSendingList(IsCheckDuplicate: string, Priority: string, Brandname: string, SmsId: string, PhoneNumber: string, Content: string, ContentType: string, SmsType: string) {
         const url: string = `${this.baseURL}${this.endPoint}`
         const response = await this.request.post(url, {
             headers: {
@@ -20,35 +19,33 @@ export class SendMedlatecSendingListAPI {
                 'Content-Type': 'application/json'
             },
             data: {
+                "IsCheckDuplicate": IsCheckDuplicate,
+                "Priority": Priority,
+                "Brandname": Brandname,
                 "SendingList": [
                     {
-                        "Brandname": Brandname,
-                        "IsCheckDuplicate": IsCheckDuplicate,
-                        "UnitId": UnitId,
                         "SmsId": SmsId,
                         "PhoneNumber": PhoneNumber,
                         "Content": Content,
                         "ContentType": ContentType,
-                        "Telco": Telco
+                        "SmsType": SmsType
                     }
-                ],
-            },
 
-        });
+                ]
+            }
+        })
         return response;
     }
 
 
-    async SendMedlatecMultiSendingList(SendingList: any[]) {
+    async NamABankMultiSendingList(successSmsType2: any) {
         const url: string = `${this.baseURL}${this.endPoint}`
         const response = await this.request.post(url, {
             headers: {
                 Authorization: `Bearer ${this.access_token}`,
                 'Content-Type': 'application/json'
             },
-            data: {
-                "SendingList": SendingList,
-            },
+            data: successSmsType2,
 
         });
         return response;

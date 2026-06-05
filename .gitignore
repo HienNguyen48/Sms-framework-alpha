@@ -1,8 +1,17 @@
-
 # Playwright
 node_modules/
-/test-results/
-/playwright-report/
-/blob-report/
-/playwright/.cache/
-/playwright/.auth/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+
+# Environment
+.env
+.env.*
+
+# VSCode
+.vscode/
+
+# Generated files
+all_base_urls_*.json

@@ -1,30 +1,41 @@
 import { APIRequestContext } from "@playwright/test";
 
-export class SendOCBHOSendingListAPI {
+export class VNPTSendingAPI {
     request: APIRequestContext;
     baseURL: string;
-    endPoint: string = '/api/sms/SendList';
+    endPoint: string = '/vnpt/api/sms/send';
+    access_token: string;
 
-    constructor(request: APIRequestContext,  baseURL: string) {
+    constructor(request: APIRequestContext, access_token: string, baseURL: string) {
         this.request = request;
+        this.access_token = access_token;
         this.baseURL = baseURL;
     }
 
-    async SendOCBHOSendingList(UserId: string, Password: string, SendingList: any[]) {
+    async VNPTSending(requestId: string, username: string, password: string, brandname: string, contractType: string, message: string, sendTime: string, msisdnList: string, isUnicode: string, encrypted: string) {
         const url: string = `${this.baseURL}${this.endPoint}`
         const response = await this.request.post(url, {
             headers: {
+                Authorization: `Bearer ${this.access_token}`,
                 'Content-Type': 'application/json'
             },
             data: {
-                "UserId": UserId,
-                "Password": Password,
-                "SendingList": SendingList
-            },
-
-        });
+                "requestId": requestId,
+                "username": username,
+                "password": password,
+                "brandname": brandname,
+                "contractType": contractType,
+                "message": message,
+                "sendTime": sendTime,
+                "msisdnList": msisdnList,
+                "isUnicode": isUnicode,
+                "encrypted": encrypted
+            }
+        })
         return response;
     }
+
+
 
     async checkPhoneNumber(PhoneNumber: string) {
         switch (true) {

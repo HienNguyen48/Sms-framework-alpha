@@ -1,5 +1,5 @@
-import { test as base, expect } from "../../fixture/api/login-fixture"
-import { SendMedlatecSendingListAPI } from '../../pom/moi-truong-dev/send-medlatec-pom-api';
+import { test as base, expect } from "../api/login-fixture"
+import { SendMedlatecSendingListAPI } from "../../pom/moi-truong-alpha/send-medlatec-pom-api";
 
 export const test = base.extend<{ sendMedlatecSendingListAPI: SendMedlatecSendingListAPI }>({
     sendMedlatecSendingListAPI: async ({ request, accessToken, envEnvironmentVariables }, use) => {

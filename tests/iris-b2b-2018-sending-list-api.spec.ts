@@ -1,5 +1,4 @@
 import { test, expect } from "../src/fixture/common-fixture";
-
 let access_token: string = '';
 const brandname: string = 'IRIS';
 const IsCheckDuplicate: string = "1";

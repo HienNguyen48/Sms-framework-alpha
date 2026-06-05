@@ -1,5 +1,5 @@
-import { test as base, expect }  from "../../fixture/api/login-fixture"
-import { SendOCBHOSendingListAPI } from '../../pom/moi-truong-dev/sending-list-ocb-ho-dev-pom-sms-api';
+import { test as base, expect } from "./login-fixture"
+import { SendOCBHOSendingListAPI }from "../../pom/moi-truong-alpha/sending-list-ocb-ho-dev-pom-sms-api";
 
 export const test = base.extend<{ sendOCBHOSendingListAPI: SendOCBHOSendingListAPI; }>({
     sendOCBHOSendingListAPI: async ({ request, envEnvironmentVariables }, use) => {

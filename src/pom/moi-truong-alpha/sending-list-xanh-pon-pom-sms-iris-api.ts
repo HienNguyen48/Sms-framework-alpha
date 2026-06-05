@@ -3,7 +3,7 @@ import { APIRequestContext } from "@playwright/test";
 export class XanhPonSendingListAPI {
     request: APIRequestContext;
     baseURL: string;
-    endPoint: string = '/api/sms';
+    endPoint: string = '/xanhpon/api/sms';
     access_token: string;
 
     constructor(request: APIRequestContext, access_token: string, baseURL: string) {

@@ -1,5 +1,5 @@
 import { test as base } from '../envEnvironment-variables-fixture';
-import { LoginAPITest } from '../../pom/moi-truong-dev/login-pom-iris-api';
+import { LoginAPITest } from '../../pom/moi-truong-alpha/login-pom-iris-api';
 
 
 type LoginFixture = {

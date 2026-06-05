@@ -1,5 +1,6 @@
-import { test as base, expect }from "../../fixture/api/login-fixture"
-import { SendSTBSendingAPI } from '../../pom/moi-truong-dev/send-stb-dev-pom-sms-api';
+import { test as base, expect } from "./login-fixture"
+import { SendSTBSendingAPI } from "../../pom/moi-truong-alpha/send-stb-dev-pom-sms-api";
+
 
 export const test = base.extend<{ sendSTBSendingAPI: SendSTBSendingAPI }>({
     sendSTBSendingAPI: async ({ request, accessToken, envEnvironmentVariables }, use) => {

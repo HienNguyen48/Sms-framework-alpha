@@ -1,5 +1,5 @@
-import { test as base, expect } from '../../fixture/api/login-fixture';
-import { SendB2B2023SendAPI } from '../../pom/moi-truong-dev/send-b2b-2023-pom-api';
+import { test as base, expect } from "../api/login-fixture"
+import { SendB2B2023SendAPI } from "../../pom/moi-truong-alpha/send-b2b-2023-pom-api"; 
 
 export const test = base.extend<{ sendB2B2023SendAPI: SendB2B2023SendAPI }>({
     sendB2B2023SendAPI: async ({ request, accessToken, envEnvironmentVariables }, use) => {

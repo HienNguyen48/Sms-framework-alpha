@@ -1,9 +1,9 @@
 import { APIRequestContext } from "@playwright/test";
 
-export class NamABankSendingListAPI {
+export class SendCHUBBAPI {
     request: APIRequestContext;
     baseURL: string;
-    endPoint: string = '/api/sms';
+    endPoint: string = '/chubb/api/sms';
     access_token: string;
 
     constructor(request: APIRequestContext, access_token: string, baseURL: string) {
@@ -11,7 +11,8 @@ export class NamABankSendingListAPI {
         this.access_token = access_token;
         this.baseURL = baseURL;
     }
-    async NamABankSendingList(IsCheckDuplicate: string, Priority: string, Brandname: string, SmsId: string, PhoneNumber: string, Content: string, ContentType: string, SmsType: string) {
+
+    async SendChubb(IsCheckDuplicate: boolean, SmsId: string, Brandname: string, IsPrior: boolean, PhoneNumber: string, Content: string, ContentType: string, RequestTime: string, Telco?: string) {
         const url: string = `${this.baseURL}${this.endPoint}`
         const response = await this.request.post(url, {
             headers: {
@@ -20,37 +21,19 @@ export class NamABankSendingListAPI {
             },
             data: {
                 "IsCheckDuplicate": IsCheckDuplicate,
-                "Priority": Priority,
+                "SmsId": SmsId,
                 "Brandname": Brandname,
-                "SendingList": [
-                    {
-                        "SmsId": SmsId,
-                        "PhoneNumber": PhoneNumber,
-                        "Content": Content,
-                        "ContentType": ContentType,
-                        "SmsType": SmsType
-                    }
-
-                ]
-            }
-        })
-        return response;
-    }
-
-
-    async NamABankMultiSendingList(successSmsType2: any) {
-        const url: string = `${this.baseURL}${this.endPoint}`
-        const response = await this.request.post(url, {
-            headers: {
-                Authorization: `Bearer ${this.access_token}`,
-                'Content-Type': 'application/json'
+                "IsPrior": IsPrior,
+                "PhoneNumber": PhoneNumber,
+                "Content": Content,
+                "ContentType": ContentType,
+                "RequestTime": RequestTime,
+                "Telco": Telco
             },
-            data: successSmsType2,
 
         });
         return response;
     }
-
 
     async checkPhoneNumber(PhoneNumber: string) {
         switch (true) {

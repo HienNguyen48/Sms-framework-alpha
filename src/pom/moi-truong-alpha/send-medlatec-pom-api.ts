@@ -1,9 +1,9 @@
 import { APIRequestContext } from "@playwright/test";
 
-export class SendMBSendingListAPI {
+export class SendMedlatecSendingListAPI {
     request: APIRequestContext;
     baseURL: string;
-    endPoint: string = '/api/sms';
+    endPoint: string = '/medlatec/api/sms';
     access_token: string;
 
     constructor(request: APIRequestContext, access_token: string, baseURL: string) {
@@ -12,7 +12,7 @@ export class SendMBSendingListAPI {
         this.baseURL = baseURL;
     }
 
-    async SendMBSendingList(IsCheckDuplicate: string, MessageType: string, SmsId: string, PhoneNumber: string, Content: string, ContentType: string, Brandname: string, Telco: string) {
+    async SendMedlatecSendingList(Brandname: string, IsCheckDuplicate: string, UnitId: string, SmsId: string, PhoneNumber: string, Content: string, ContentType: string, Telco: string) {
         const url: string = `${this.baseURL}${this.endPoint}`
         const response = await this.request.post(url, {
             headers: {
@@ -22,13 +22,13 @@ export class SendMBSendingListAPI {
             data: {
                 "SendingList": [
                     {
+                        "Brandname": Brandname,
                         "IsCheckDuplicate": IsCheckDuplicate,
-                        "MessageType": MessageType,
+                        "UnitId": UnitId,
                         "SmsId": SmsId,
                         "PhoneNumber": PhoneNumber,
                         "Content": Content,
                         "ContentType": ContentType,
-                        "Brandname": Brandname,
                         "Telco": Telco
                     }
                 ],
@@ -39,7 +39,7 @@ export class SendMBSendingListAPI {
     }
 
 
-    async SendMBMultiSendingList(SendingList: any[]) {
+    async SendMedlatecMultiSendingList(SendingList: any[]) {
         const url: string = `${this.baseURL}${this.endPoint}`
         const response = await this.request.post(url, {
             headers: {

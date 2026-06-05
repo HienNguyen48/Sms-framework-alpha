@@ -1,5 +1,5 @@
-import{ test as base, expect} from "../../fixture/api/login-fixture"
-import { XanhPonSendingListAPI }from '../../pom/moi-truong-dev/sending-list-xanh-pon-pom-sms-iris-api';
+import{ test as base, expect} from "./login-fixture"
+import { XanhPonSendingListAPI } from "../../pom/moi-truong-alpha/sending-list-xanh-pon-pom-sms-iris-api";
 
 export const test = base.extend<{ xanhPonSendingListAPI: XanhPonSendingListAPI}>({
     xanhPonSendingListAPI: async ({request, accessToken, envEnvironmentVariables }, use) => {
